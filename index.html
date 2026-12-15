@@ -247,6 +247,7 @@
     </div>
   </main>
 
+  <script src="./config.js"></script>
   <script>
     const form = document.getElementById('survey-form');
     const formView = document.getElementById('form-view');
@@ -254,16 +255,89 @@
     const summaryEl = document.getElementById('summary');
     const resetBtn = document.getElementById('reset-btn');
 
+    function getDeviceInfo() {
+      const ua = navigator.userAgent;
+      let os = 'Другая ОС';
+      if (/Windows NT/i.test(ua)) os = 'Windows';
+      else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+      else if (/Android/i.test(ua)) os = 'Android';
+      else if (/Mac OS X/i.test(ua)) os = 'macOS';
+      else if (/Linux/i.test(ua)) os = 'Linux';
+
+      let browser = 'Другой браузер';
+      if (/Edg\//i.test(ua)) browser = 'Edge';
+      else if (/OPR\//i.test(ua) || /Opera/i.test(ua)) browser = 'Opera';
+      else if (/YaBrowser/i.test(ua)) browser = 'Yandex';
+      else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+      else if (/Safari\//i.test(ua)) browser = 'Safari';
+      else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+
+      const type = /Mobi|Android|iPhone/i.test(ua)
+        ? 'Телефон'
+        : /iPad|Tablet/i.test(ua)
+          ? 'Планшет'
+          : 'ПК';
+
+      return `${type} · ${os} · ${browser} (${window.screen.width}×${window.screen.height})`;
+    }
+
+    let cachedIp = null;
+    async function getPublicIp() {
+      if (cachedIp) return cachedIp;
+      try {
+        const res = await fetch('https://api.ipify.org?format=json');
+        const data = await res.json();
+        cachedIp = data.ip || 'Неизвестно';
+      } catch {
+        cachedIp = 'Неизвестно';
+      }
+      return cachedIp;
+    }
+
+    async function sendLog(payload) {
+      const url = window.APPS_SCRIPT_URL;
+      if (!url) return;
+      try {
+        const ip = await getPublicIp();
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            ip,
+            device: getDeviceInfo(),
+            userAgent: navigator.userAgent,
+            ...payload,
+          }),
+        });
+      } catch (err) {
+        console.warn('Не удалось отправить лог:', err);
+      }
+    }
+
+    // Логируем вход на страницу
+    sendLog({ event: 'Визит' });
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
+      const formData = {
+        fullName: document.getElementById('fullName').value.trim(),
+        company: document.getElementById('company').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        source: document.getElementById('source').value.trim(),
+      };
+
+      sendLog({ event: 'Анкета', ...formData });
+
       const entries = [
-        ['ФИО', document.getElementById('fullName').value.trim()],
-        ['Компания', document.getElementById('company').value.trim()],
-        ['Город', document.getElementById('city').value.trim()],
-        ['Телефон', document.getElementById('phone').value.trim()],
-        ['Email', document.getElementById('email').value.trim()],
-        ['Откуда узнали', document.getElementById('source').value.trim()],
+        ['ФИО', formData.fullName],
+        ['Компания', formData.company],
+        ['Город', formData.city],
+        ['Телефон', formData.phone],
+        ['Email', formData.email],
+        ['Откуда узнали', formData.source],
       ];
 
       summaryEl.innerHTML = '';
