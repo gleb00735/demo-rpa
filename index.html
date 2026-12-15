@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анкета</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      padding: 36px 32px;
+      border: 1px solid #e2e8f0;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .required {
+      color: #ef4444;
+      margin-left: 2px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      background: #ffffff;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .mt-8 {
+      margin-top: 8px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #ffffff;
+      background: #2563eb;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      margin-top: 20px;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #16a34a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .success-box h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .success-box p {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .summary {
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 0;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-label {
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .summary-value {
+      color: #0f172a;
+      font-weight: 500;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="form-view">
+      <h1>Анкета</h1>
+      <p class="subtitle">Пожалуйста, заполните все поля ниже и нажмите «Отправить».</p>
+
+      <form id="survey-form">
+        <div class="field">
+          <label for="fullName">ФИО <span class="required">*</span></label>
+          <input type="text" id="fullName" name="fullName" placeholder="Иванов Иван Иванович" required />
+        </div>
+
+        <div class="field">
+          <label for="company">Название компании <span class="required">*</span></label>
+          <input type="text" id="company" name="company" placeholder="ООО «Пример»" required />
+        </div>
+
+        <div class="field">
+          <label for="city">Из какого вы города <span class="required">*</span></label>
+          <input type="text" id="city" name="city" placeholder="Москва" required />
+        </div>
+
+        <div class="field">
+          <label for="phone">Телефон <span class="required">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="ivanov@example.com" required />
+        </div>
+
+        <div class="field">
+          <label for="source">Откуда о нас узнали <span class="required">*</span></label>
+          <select id="source" name="source" required>
+            <option value="" disabled selected>Выберите вариант</option>
+            <option value="Поиск в интернете">Поиск в интернете</option>
+            <option value="Социальные сети">Социальные сети</option>
+            <option value="Рекомендация знакомых / коллег">Рекомендация знакомых / коллег</option>
+            <option value="Реклама">Реклама</option>
+            <option value="Мероприятие / конференция">Мероприятие / конференция</option>
+            <option value="Другое">Другое</option>
+          </select>
+          <input
+            type="text"
+            id="sourceOther"
+            name="sourceOther"
+            class="hidden mt-8"
+            placeholder="Уточните, откуда узнали"
+          />
+        </div>
+
+        <button type="submit">Отправить</button>
+      </form>
+    </div>
+
+    <div id="success-view" class="success-box hidden">
+      <div class="success-icon">✓</div>
+      <h2>Спасибо!</h2>
+      <p>Ваша анкета успешно отправлена (демо-режим).</p>
+      <div id="summary" class="summary"></div>
+      <button type="button" id="reset-btn" class="btn-secondary">Заполнить ещё раз</button>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('survey-form');
+    const formView = document.getElementById('form-view');
+    const successView = document.getElementById('success-view');
+    const summaryEl = document.getElementById('summary');
+    const sourceSelect = document.getElementById('source');
+    const sourceOther = document.getElementById('sourceOther');
+    const resetBtn = document.getElementById('reset-btn');
+
+    sourceSelect.addEventListener('change', () => {
+      if (sourceSelect.value === 'Другое') {
+        sourceOther.classList.remove('hidden');
+        sourceOther.required = true;
+        sourceOther.focus();
+      } else {
+        sourceOther.classList.add('hidden');
+        sourceOther.required = false;
+        sourceOther.value = '';
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const sourceValue =
+        sourceSelect.value === 'Другое' && sourceOther.value.trim()
+          ? `Другое (${sourceOther.value.trim()})`
+          : sourceSelect.value;
+
+      const entries = [
+        ['ФИО', document.getElementById('fullName').value.trim()],
+        ['Компания', document.getElementById('company').value.trim()],
+        ['Город', document.getElementById('city').value.trim()],
+        ['Телефон', document.getElementById('phone').value.trim()],
+        ['Email', document.getElementById('email').value.trim()],
+        ['Откуда узнали', sourceValue],
+      ];
+
+      summaryEl.innerHTML = '';
+      entries.forEach(([label, value]) => {
+        const row = document.createElement('div');
+        row.className = 'summary-row';
+
+        const labelEl = document.createElement('span');
+        labelEl.className = 'summary-label';
+        labelEl.textContent = label;
+
+        const valueEl = document.createElement('span');
+        valueEl.className = 'summary-value';
+        valueEl.textContent = value;
+
+        row.appendChild(labelEl);
+        row.appendChild(valueEl);
+        summaryEl.appendChild(row);
+      });
+
+      formView.classList.add('hidden');
+      successView.classList.remove('hidden');
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      sourceOther.classList.add('hidden');
+      sourceOther.required = false;
+      successView.classList.add('hidden');
+      formView.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
