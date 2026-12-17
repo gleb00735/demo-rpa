@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Скачивание Table.xlsx</title>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=./Table.xlsx">
+  </noscript>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f7fa;
+      color: #1f2937;
+    }
+    .card {
+      background: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    a.btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    a.btn:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p>Скачивание файла <strong>Table.xlsx</strong> началось автоматически.</p>
+    <p>Если загрузка не началась, нажмите на кнопку ниже:</p>
+    <a id="download-link" class="btn" href="./Table.xlsx" download="Table.xlsx">Скачать Table.xlsx</a>
+  </div>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var link = document.getElementById('download-link');
+      if (link) {
+        link.click();
+      }
+    });
+  </script>
+</body>
+</html>
